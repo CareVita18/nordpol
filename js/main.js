@@ -3,6 +3,7 @@ import { unlockBundle, decryptJson, normalizePass } from './crypto.js';
 import { store as realStore, overlayStore } from './storage.js';
 import { KEYS } from './keys.js';
 import { missingUnlocked, canSwap } from './reload.js';
+import { loadBrand } from './brand.js';
 import { renderDoor } from './door.js';
 import { h } from './dom.js';
 
@@ -57,6 +58,16 @@ function useBundle(bundle, key) {
   current = { bundle, key };
   source = bundleSource(bundle, key);
   titles.clear();
+  showBrand(bundle, key);
+}
+
+// Logo erst nach dem Zauberwort: es liegt verschlüsselt im Bündel.
+async function showBrand(bundle, key) {
+  const brand = await loadBrand(bundle, key);
+  const img = $('brand-logo');
+  if (!brand) return;
+  img.src = brand.logo;
+  img.hidden = false;
 }
 
 // Lädt data/doors.json neu, wenn ein freigeschaltetes Türchen fehlt (höchstens alle 2 Minuten, außer force).
@@ -200,7 +211,7 @@ async function openDoor(day) {
   $('sheet-number').textContent = `Einsatz Nr. ${day}`;
   $('sheet-date').textContent = `${weekday(day)}, ${day}.12.${MEETING_DAYS.includes(day) ? ' · Leitungsrunde' : ''}`;
   const body = $('sheet-body');
-  body.replaceChildren(h('div', { class: 'placeholder' }, h('div', { class: 'loader', style: 'margin:0 auto;border-color:rgba(0,0,0,.1);border-top-color:#b3261e' })));
+  body.replaceChildren(h('div', { class: 'placeholder' }, h('div', { class: 'loader', style: 'margin:0 auto;border-color:rgba(0,0,0,.1);border-top-color:#00a19a' })));
   $('sheet').hidden = false;
   document.body.style.overflow = 'hidden';
   document.querySelector('.sheet-panel').scrollTop = 0;
