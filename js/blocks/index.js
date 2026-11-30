@@ -5,5 +5,8 @@ import { quiz } from './quiz.js';
 import { riddles } from './riddles.js';
 import { letter } from './letter.js';
 import { doc } from './doc.js';
+import { bingo } from './bingo.js';
+import { joker } from './joker.js';
+import { chat } from './chat.js';
 
-export const renderers = { text, steps, quiz, riddles, letter, doc };
+export const renderers = { text, steps, quiz, riddles, letter, doc, bingo, joker, chat };

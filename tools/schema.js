@@ -22,6 +22,17 @@ const SPECS = {
       ? [] : ["Feld 'items' braucht Einträge mit 'q' und 'a'"]),
   },
   letter: { required: ['to', 'body', 'from'] },
+  bingo: {
+    required: ['id', 'items'],
+    check: b => (b.items === undefined || (Array.isArray(b.items) && b.items.length === 16 && b.items.every(isText))
+      ? [] : ["Feld 'items' braucht genau 16 Texte"]),
+  },
+  joker: { required: ['holder', 'text'] },
+  chat: {
+    required: ['lines'],
+    check: b => (b.lines === undefined || (Array.isArray(b.lines) && b.lines.every(l => l && isText(l.who) && isText(l.text)))
+      ? [] : ["Feld 'lines' braucht Einträge mit 'who' und 'text'"]),
+  },
   doc: {
     required: ['kind'],
     check: b => {
