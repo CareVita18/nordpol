@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d2b3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nordpol">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-180.png">
+<link rel="stylesheet" href="css/style.css">
+<title>Tourenplan Nordpol</title>
+</head>
+<body>
+<div id="preview-banner" class="preview-banner" hidden></div>
+
+<main id="app">
+  <section id="screen-loading" class="screen center">
+    <div class="loader" aria-label="Lädt"></div>
+  </section>
+
+  <section id="screen-pass" class="screen center" hidden>
+    <div class="paper pass-card">
+      <p class="pass-emoji" aria-hidden="true">🛷</p>
+      <p class="eyebrow">Einsatzzentrale Nordpol</p>
+      <h1>Zugang nur für die Fantastischen&nbsp;4</h1>
+      <p class="pass-question">Wie lautet das Zauberwort?</p>
+      <form id="pass-form" autocomplete="off">
+        <input id="pass-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off"
+               spellcheck="false" enterkeyhint="go" aria-label="Zauberwort" placeholder="Zauberwort">
+        <button id="pass-button" type="submit" class="btn-primary">Einloggen</button>
+      </form>
+      <p id="pass-error" class="pass-error" role="alert"></p>
+      <p class="pass-hint">Steht als Rätsel in eurer Gruppe.</p>
+    </div>
+  </section>
+
+  <section id="screen-calendar" class="screen" hidden>
+    <div class="paper plan">
+      <header class="plan-header">
+        <p class="eyebrow">🎅 Einsatzzentrale Nordpol</p>
+        <h1>Tourenplan Dezember</h1>
+        <p class="plan-sub">Standort Nr. 10 · Team: Die Fantastischen&nbsp;4</p>
+      </header>
+      <div id="notice"></div>
+      <ol id="plan" class="plan-list"></ol>
+      <div class="progress">
+        <div class="progress-label"><span>Tourfortschritt</span><span id="progress-count"></span></div>
+        <div class="progress-track"><div id="progress-bar" class="progress-bar"><span aria-hidden="true">🛷</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-message" class="screen center" hidden>
+    <p id="message-text" class="message"></p>
+  </section>
+</main>
+
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-number">
+    <header class="sheet-header">
+      <div>
+        <p id="sheet-number" class="sheet-number"></p>
+        <p id="sheet-date" class="sheet-date"></p>
+      </div>
+      <button class="sheet-close" data-close aria-label="Schließen">✕</button>
+    </header>
+    <div id="sheet-body" class="sheet-body"></div>
+    <button class="btn-secondary sheet-done" data-close>Zurück zum Tourenplan</button>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<div id="install-hint" class="install-hint" hidden>
+  <p>Tipp: In Safari unten auf <strong>Teilen</strong> und dann <strong>„Zum Home-Bildschirm“</strong> – dann liegt der Tourenplan als App auf deinem Handy.</p>
+  <button id="install-close" aria-label="Hinweis schließen">✕</button>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
