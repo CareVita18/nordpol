@@ -1,6 +1,6 @@
 import { MEETING_DAYS, isUnlocked, todayDoor, unlockAt, unlockLabel, weekday } from './schedule.js';
 import { unlockBundle, decryptJson, normalizePass } from './crypto.js';
-import { store } from './storage.js';
+import { store as realStore, overlayStore } from './storage.js';
 import { KEYS } from './keys.js';
 import { missingUnlocked, canSwap } from './reload.js';
 import { renderDoor } from './door.js';
@@ -16,6 +16,8 @@ const params = new URLSearchParams(location.search);
 const fixed = params.get('now') ? new Date(params.get('now')) : null;
 const preview = fixed && !Number.isNaN(fixed.getTime());
 const now = () => (preview ? new Date(fixed) : new Date());
+// In der Vorschau wird nichts dauerhaft gespeichert (kein „erledigt“, kein Bingo-Stand).
+const store = preview ? overlayStore(realStore) : realStore;
 
 let source = null; // { has(day), get(day) }
 let current = null; // { bundle, key } – für das Nachladen neuer Türchen

@@ -47,3 +47,23 @@ export function createStore(getBackend) {
 }
 
 export const store = createStore(() => globalThis.localStorage);
+
+// Für die Vorschau (?now=…): liest aus dem echten Speicher, schreibt aber nur in den Arbeitsspeicher.
+// So markiert eine Vorschau auf dem eigenen Handy keine künftigen Türchen als gelesen.
+const REMOVED = Symbol('removed');
+export function overlayStore(base) {
+  const mem = new Map();
+  return {
+    get(key, fallback = null) {
+      if (!mem.has(key)) return base.get(key, fallback);
+      const v = mem.get(key);
+      return v === REMOVED ? fallback : v;
+    },
+    set(key, value) {
+      mem.set(key, value);
+    },
+    remove(key) {
+      mem.set(key, REMOVED);
+    },
+  };
+}
