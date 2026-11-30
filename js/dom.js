@@ -1,4 +1,10 @@
 // Mini-Helfer zum Bauen von DOM-Elementen.
+
+// Für replaceChildren/append: leere Einträge weglassen (sonst steht "null" als Text da).
+export function kids(...items) {
+  return items.flat().filter(c => c !== null && c !== undefined && c !== false);
+}
+
 export function h(tag, props = {}, ...children) {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(props || {})) {

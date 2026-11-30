@@ -1,5 +1,5 @@
 // Quiz auf einem Handy: optional abwechselnd für zwei Spieler mit Punktestand.
-import { h } from '../dom.js';
+import { h, kids } from '../dom.js';
 import { formatText } from '../format.js';
 
 export function nextPlayer(players, index) {
@@ -48,13 +48,13 @@ export function quiz(block) {
         next.hidden = false;
       },
     }));
-    stage.replaceChildren(
+    stage.replaceChildren(...kids(
       h('p', { class: 'quiz-counter', text: `Frage ${i + 1} von ${questions.length}` }),
       who,
       h('div', { class: 'prose quiz-q', html: formatText(q.q) }),
       h('div', { class: 'choices' }, options),
       note,
-      next);
+      next));
   }
 
   function showResult() {
@@ -63,10 +63,10 @@ export function quiz(block) {
     if (!hasCorrect) line = block.resultText || 'Fertig! 🎉';
     else if (players) line = players.map(p => `${p}: ${score[p]}`).join('  ·  ');
     else line = `${score.alle} von ${questions.filter(q => q.correct !== undefined).length} richtig`;
-    stage.replaceChildren(
+    stage.replaceChildren(...kids(
       h('p', { class: 'quiz-result', text: line }),
       hasCorrect && block.resultText ? h('div', { class: 'prose', html: formatText(block.resultText) }) : null,
-      h('button', { class: 'btn-secondary', type: 'button', text: 'Nochmal spielen', onclick: () => { answers.length = 0; showQuestion(0); } }));
+      h('button', { class: 'btn-secondary', type: 'button', text: 'Nochmal spielen', onclick: () => { answers.length = 0; showQuestion(0); } })));
   }
 
   showQuestion(0);
