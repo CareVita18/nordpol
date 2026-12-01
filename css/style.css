@@ -311,3 +311,18 @@ h1 { font-size: 26px; line-height: 1.15; margin: 0; letter-spacing: -.01em; }
 /* Firmenlogo (erst nach dem Zauberwort sichtbar) */
 .brand-logo { display: block; width: 92px; height: 92px; margin: 0 auto 8px; }
 .plan-header:has(.brand-logo:not([hidden])) { text-align: center; }
+
+/* Auftrag der Einsatzzentrale */
+.auftrag-card {
+  position: relative; padding: 14px 16px 16px; border-radius: 10px;
+  background: #fff8ec; border: 2px dashed var(--orange);
+}
+.auftrag-card.done { border-style: solid; background: #fdf1dc; }
+.auftrag-title { margin: 0 0 6px; font-family: var(--mono); font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--orange-dark); }
+.auftrag-text { font-size: 16.5px; }
+.auftrag-stamp {
+  position: absolute; top: 10px; right: 12px; margin: 0; padding: 2px 8px; transform: rotate(-6deg);
+  border: 3px double var(--teal-dark); border-radius: 6px; color: var(--teal-dark);
+  font-family: var(--mono); font-size: 13px; font-weight: 800; text-transform: uppercase;
+}
+.auftrag-btn { display: block; width: 100%; margin-top: 12px; }

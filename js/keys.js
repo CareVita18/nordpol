@@ -5,4 +5,5 @@ export const KEYS = {
   hint: 'nordpol.hintClosed',
   seen: day => `nordpol.seen.${day}`,
   bingo: id => `nordpol.bingo.${id}`,
+  auftrag: id => `nordpol.auftrag.${id}`,
 };

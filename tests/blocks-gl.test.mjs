@@ -36,3 +36,9 @@ test('chat needs lines with who and text', () => {
   assert.deepEqual(validateDoor(door({ type: 'chat', lines: [{ who: 'A' }] })),
     ["blocks[0]: Feld 'lines' braucht Einträge mit 'who' und 'text'"]);
 });
+
+test('auftrag needs an id and a text', () => {
+  assert.deepEqual(validateDoor(door({ type: 'auftrag', id: 'a2', text: 'Tu was' })), []);
+  assert.deepEqual(validateDoor(door({ type: 'auftrag', text: 'Tu was' })), ["blocks[0]: Feld 'id' fehlt"]);
+  assert.deepEqual(validateDoor(door({ type: 'auftrag', id: 'a2' })), ["blocks[0]: Feld 'text' fehlt"]);
+});

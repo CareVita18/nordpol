@@ -8,5 +8,6 @@ import { doc } from './doc.js';
 import { bingo } from './bingo.js';
 import { joker } from './joker.js';
 import { chat } from './chat.js';
+import { auftrag } from './auftrag.js';
 
-export const renderers = { text, steps, quiz, riddles, letter, doc, bingo, joker, chat };
+export const renderers = { text, steps, quiz, riddles, letter, doc, bingo, joker, chat, auftrag };

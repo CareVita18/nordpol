@@ -8,10 +8,11 @@ import { KEYS } from '../js/keys.js';
 const JS = join(dirname(fileURLToPath(import.meta.url)), '..', 'js');
 
 test('every storage key starts with nordpol.', () => {
-  const all = [KEYS.pass, KEYS.hint, KEYS.seen(3), KEYS.bingo('x')];
+  const all = [KEYS.pass, KEYS.hint, KEYS.seen(3), KEYS.bingo('x'), KEYS.auftrag('a2')];
   for (const k of all) assert.ok(k.startsWith('nordpol.'), k);
   assert.equal(KEYS.seen(3), 'nordpol.seen.3');
   assert.equal(KEYS.bingo('x'), 'nordpol.bingo.x');
+  assert.equal(KEYS.auftrag('a2'), 'nordpol.auftrag.a2');
 });
 
 function filesIn(dir) {
