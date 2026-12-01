@@ -326,3 +326,5 @@ h1 { font-size: 26px; line-height: 1.15; margin: 0; letter-spacing: -.01em; }
   font-family: var(--mono); font-size: 13px; font-weight: 800; text-transform: uppercase;
 }
 .auftrag-btn { display: block; width: 100%; margin-top: 12px; }
+.auftrag-beweis { margin: 10px 0 0; padding: 8px 10px; border-radius: 8px; background: #fff; font-size: 14.5px; line-height: 1.4; }
+.auftrag-gruppe { color: var(--teal-dark); font-weight: 600; }

@@ -28,7 +28,10 @@ const SPECS = {
       ? [] : ["Feld 'items' braucht genau 16 Texte"]),
   },
   joker: { required: ['holder', 'text'] },
-  auftrag: { required: ['id', 'text'] },
+  auftrag: {
+    required: ['id', 'text'],
+    check: b => (b.beweis === undefined || isText(b.beweis) ? [] : ["Feld 'beweis' muss ein Text sein"]),
+  },
   chat: {
     required: ['lines'],
     check: b => (b.lines === undefined || (Array.isArray(b.lines) && b.lines.every(l => l && isText(l.who) && isText(l.text)))

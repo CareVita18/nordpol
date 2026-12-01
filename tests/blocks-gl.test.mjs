@@ -42,3 +42,9 @@ test('auftrag needs an id and a text', () => {
   assert.deepEqual(validateDoor(door({ type: 'auftrag', text: 'Tu was' })), ["blocks[0]: Feld 'id' fehlt"]);
   assert.deepEqual(validateDoor(door({ type: 'auftrag', id: 'a2' })), ["blocks[0]: Feld 'text' fehlt"]);
 });
+
+test('auftrag may carry a photo proof text, which must be text', () => {
+  assert.deepEqual(validateDoor(door({ type: 'auftrag', id: 'a2', text: 'Tu was', beweis: 'Foto vom Zettel' })), []);
+  assert.deepEqual(validateDoor(door({ type: 'auftrag', id: 'a2', text: 'Tu was', beweis: 3 })),
+    ["blocks[0]: Feld 'beweis' muss ein Text sein"]);
+});

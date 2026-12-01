@@ -23,6 +23,9 @@ export function auftrag(block, ctx) {
   const card = h('div', { class: 'auftrag-card' },
     h('p', { class: 'auftrag-title', text: block.title || 'Auftrag der Einsatzzentrale' }),
     h('div', { class: 'prose auftrag-text', html: formatText(block.text) }),
+    block.beweis ? h('p', { class: 'auftrag-beweis' },
+      h('strong', { text: '📸 Beweis: ' }), block.beweis,
+      h('span', { class: 'auftrag-gruppe', text: ' → ab in die Gruppe „Die Fantastischen 4“' })) : null,
     stamp,
     button);
   update();
